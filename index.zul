@@ -1,0 +1,597 @@
+<zk>
+	<window title="upload" border="normal">
+		<button label="Upload Image" upload="true,maxsize=300">
+			<attribute name="onUpload"><![CDATA[
+	org.zkoss.util.media.Media media = event.getMedia();
+	if (media instanceof org.zkoss.image.Image) {
+		org.zkoss.zul.Image image = new org.zkoss.zul.Image();
+		image.setContent(media);
+		image.setParent(pics);
+	} else {
+		Messagebox.show("Not an image: " + media, "Error", Messagebox.OK,
+				Messagebox.ERROR);
+		break;
+	}
+]]></attribute>
+		</button>
+		<separator ></separator>
+		<vlayout id="pics" height="360px" style="overflow:auto" ></vlayout>
+	</window>
+</zk>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+
+<window title="ListBox" border="normal">
+	<listbox multiple="true" checkmark="true" mold="paging" pageSize="3">
+		<listhead>
+			<listheader width="30px;"></listheader>
+			<listheader label="Model" sort="auto"></listheader>
+			<listheader label="Make"  sort="auto" ></listheader>
+			<listheader label="Type"  sort="auto"></listheader>
+		</listhead>
+		<listitem>
+			<listcell></listcell>
+			<listcell label="RIO"></listcell>
+			<listcell label="KIA"></listcell>
+			<listcell label="Sedan"></listcell>
+		</listitem>
+	<listitem>
+		<listcell></listcell>
+		<listcell label="X3"></listcell>
+		<listcell label="BMW"></listcell>
+		<listcell label="SUV"></listcell>
+	</listitem>
+	<listitem>
+		<listcell></listcell>	
+		<listcell label="Focus"></listcell>
+		<listcell label="Ford"></listcell>
+		<listcell label="Sedan"></listcell>
+	</listitem>
+	<listitem>
+		<listcell></listcell>
+		<listcell label="GT-R"></listcell>
+		<listcell label="Nissan"></listcell>
+		<listcell label="Sport"></listcell>
+	</listitem>	
+	</listbox>
+</window>
+ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <window title="grid" border="normal">
+	<grid>
+		<columns menupopup="auto">
+			<column label="Author" sort="auto"></column>
+			<column label="Title" sort="auto"></column>
+			<column label="Publisher" sort="auto"></column>
+			<column label="hardcover"></column>
+			<column label="Comment"></column>
+		</columns>
+		<rows>
+			<row>
+				<label value="Udemy"></label>
+				<label value="ZK"></label>
+				<label value="London 2014"></label>
+				<label value="700"></label>
+				<textbox></textbox>
+			</row>
+			<row>
+
+				<label value="Philip Hensher" />
+
+				<label value="The Northern Clemency" />
+
+				<label value="Knopf (October 30, 2008)" />
+
+				<label value="608 pages" />
+
+				<textbox></textbox>
+
+			</row>
+
+			<row>
+
+				<label value="Philip Hensher" />
+
+				<label value="The Fit" />
+
+				<label value="HarperPerennial (April 4, 2005)" />
+
+				<label value="240 pages" />
+
+				<textbox></textbox>
+
+			</row>
+
+			<row>
+
+				<label value="Philip Hensher" />
+
+				<label value="Kitchen Venom" />
+
+				<label value="Flamingo (May 19, 2003)" />
+
+				<label value="336 pages" />
+
+				<textbox></textbox>
+
+			</row>
+
+			<row>
+
+				<label value="Michael Greenberg" />
+
+				<label value="Hurry Down Sunshine" />
+
+				<label value="Other Press (September 9, 2008)" />
+
+				<label value="240 pages" />
+
+				<textbox></textbox>
+
+			</row>
+
+			<row>
+
+				<label value="Michael Greenberg" />
+
+				<label value="Painless Vocabulary (Painless)" />
+
+				<label
+					value="Barron's Educational Series (September 1, 2001)" />
+
+				<label value="292 pages" />
+
+				<textbox></textbox>
+
+			</row>
+
+			<row>
+
+				<label value="Rick Perlstein" />
+
+				<label
+					value="Nixonland: The Rise of a President and the Fracturing of America" />
+
+				<label
+					value="Scribner; 1st Scribner Hardcover Ed edition (May 13, 2008)" />
+
+				<label value="896 pages" />
+
+				<textbox></textbox>
+
+			</row>
+
+			<row>
+
+				<label value="Rick Perlstein" />
+
+				<label value="Nixonland" />
+
+				<label value="Simon &amp; Schuster (May 13, 2008)" />
+
+				<label value="896 pages" />
+
+				<textbox></textbox>
+
+			</row>
+
+
+		</rows>
+	</grid>
+</window>
+ -->
+
+
+<!-- <window border="normal" width="400px" title="Welcome! New User" apply="com.Registration">
+
+    <grid hflex="1">
+
+        <auxhead>
+            <auxheader colspan="2"
+                       label="Registration Form"
+                       style="font-size:16px"
+                       image="../images/picture.png"/>
+        </auxhead>
+
+        <columns>
+            <column width="120px"/>
+            <column/>
+        </columns>
+
+        <rows>
+
+            <row>
+                <label value="User Name"/>
+                <textbox id="nameBox" hflex="1" constraint="no empty"/>
+            </row>
+
+            <row>
+                <label value="Gender"/>
+                <radiogroup id="genderRadio">
+                    <radio label="Male" value="male" checked="true"/>
+                    <radio label="Female" value="female"/>
+                </radiogroup>
+            </row>
+
+            <row>
+                <label value="Birthday"/>
+                <datebox id="birthdayBox" hflex="1" constraint="no today, no future"/>
+            </row>
+
+            <row>
+                <label value=""/>
+                <checkbox id="acceptTermBox" label="Accept Term of Use"/>
+            </row>
+
+            <row>
+                <label value=""/>
+                <hlayout>
+                    <button id="resetButton" label="Reset"/>
+                    <button id="submitButton" label="Submit" disabled="true"/>
+                </hlayout>
+            </row>
+
+        </rows>
+
+    </grid>
+
+</window>
+
+
+ -->
+
+
+
+
+<!-- <window border="normal" width="400px" title="Welcome! New User" apply="com.Registration">
+
+    <grid hflex="1"> hflex="1" - available width inside parent (window)
+
+        <auxhead>
+            <auxheader colspan="2"
+                       label="Registration Form"
+                       style="font-size:16px"
+                       image="../images/picture.png"/>
+        </auxhead>
+
+        <columns visible="false">
+            <column></column>
+            <column></column>
+        </columns>
+
+        <rows>
+
+            <row>
+                User Name
+                <textbox id="nameBox" hflex="1" constraint="no empty"/>
+            </row>
+
+            <row>
+                Gender:
+                <radiogroup id="genderRadio">
+                    <radio label="Male" value="male" image="/images/male.png" checked="true"/>
+                    <radio label="Female" value="female" image="/images/female.png"/>
+                </radiogroup>
+            </row>
+
+            <row>
+                Birthday
+                <datebox id="birthdayBox" hflex="1" constraint="no today, no future"/>
+            </row>
+
+            <row align="center">
+                <hlayout>
+                    <checkbox id="acceptTermBox"/> Accept Term of Use
+                </hlayout>
+            </row>
+
+            <row align="right">
+                <hlayout>
+                    <button id="resetButton" label="Reset"/>
+                    <button id="submitButton" label="Submit" disabled="true"/>
+                </hlayout>
+            </row>
+
+        </rows>
+
+    </grid>
+
+</window>
+
+
+ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+<window border="normal" width="400px" title="Welcome! New User" apply="com.Registration">
+
+    <grid hflex="1"> hflex="1" - available width inside parent (window)
+
+        <auxhead>
+            <auxheader colspan="2"
+                       label="Registration Form"
+                       style="font-size:16px"
+                       image="../images/picture.png"/>
+        </auxhead>
+
+        <columns visible="false">
+            <column></column>
+            <column></column>
+        </columns>
+
+        <rows>
+
+            <row>
+                User Name
+                <textbox id="nameBox" hflex="1" constraint="no empty"/>
+            </row>
+
+            <row>
+                Gender:
+                <radiogroup id="genderRadio">
+                    <radio label="Male" value="male" image="/images/male.png" checked="true"/>
+                    <radio label="Female" value="female" image="/images/female.png"/>
+                </radiogroup>
+            </row>
+
+            <row>
+                Birthday
+                <datebox id="birthdayBox" hflex="1" constraint="no today, no future"/>
+            </row>
+
+            <row spans="2" align="center">
+                <hlayout>
+                    <checkbox id="acceptTermBox"/> Accept Term of Use
+                </hlayout>
+            </row>
+
+            <row spans="2" align="right">
+                <hlayout>
+                    <button id="resetButton" label="Reset"/>
+                    <button id="submitButton" label="Submit" disabled="true"/>
+                </hlayout>
+            </row>
+
+        </rows>
+
+    </grid>
+
+</window> -->
+
+
+
+
+
+
+
+<!-- <window title="Property" border="normal" apply="com.property">
+Enter Property Name <textbox id="input"></textbox>
+<button label="retrieve" id="retrieve"></button>
+<separator></separator>
+<label id="result"></label>
+
+
+</window> -->
+
+
+
+
+
+<!-- <window title="EL">
+    <textbox id="tb" value="${self.parent.title}" />
+    
+    <zscript>
+        Date now = new Date();
+    </zscript>
+    
+    <datebox value="${now}" />
+</window>
+ -->
+
+<!-- 
+<window title = "EL">
+	<textbox id="tb" value="${self.parent.title}"></textbox>
+	<zscript>Date now = new Date()</zscript>
+	<datebox value = "${now}"></datebox>
+
+
+
+</window>
+ -->
+
+
+
+
+
+
+<!-- <zk>
+    <window title="Property Name" border="normal" width="300px">
+        <label value="Enter a property name:"/>
+        <textbox id="input"/>
+        <button label="Press"
+            onClick='
+                org.zkoss.zul.Textbox tb = (org.zkoss.zul.Textbox) self.getFellow("input");
+                org.zkoss.zul.Label lbl = (org.zkoss.zul.Label) self.getFellow("result");
+                lbl.setValue(tb.getValue());
+            '/>
+        <label id="result"/>
+    </window>
+</zk> -->
+
+
+
+<!-- <window title="Property Name" border="normal" width="300px">
+    
+    Instruction
+    <label value="Enter a property name:"/>
+    
+    Input
+    <textbox id="input"/>
+    
+    Button
+    <button label="Press"
+            onClick='result.value = input.value'/>
+    
+    Output label
+    <label id="result" value=""/>
+    
+</window> -->
+
+
+
+
+<!-- <window title="Property Name" border="normal">
+    Instruction label
+    <label value="Enter a property name:"/>
+    
+    Text input
+    <textbox id="input"/>
+    
+    Button
+    <button label="Press"
+            onClick='result.value = input.value'/>
+    
+    Result label
+    <label id="result"/>
+</window> -->
+
+
+
+<!-- <window title="Property Name" border="normal">
+    <label value="Enter a property name:"/>
+    <textbox id="input"/>
+    <button label="Press" 
+            onClick='result.value = input.value'/>
+    
+    <label id="result"/>
+</window> -->
+
+
+
+<!-- <window title="Property Name" border="normal">
+    <label value="Enter a property name:"/>
+    <textbox id="input"/>
+    <button label="Press" onClick="result.setValue(input.getValue())"/>
+    
+    <label id="result"/>
+</window> -->
+
+
+
+<!-- <window title="Hello in Ajax Way" border="normal" width="300px" xmlns:n="native">
+    <button label="Say Hello">
+        <attribute name="onClick">
+            <![CDATA[
+                org.zkoss.zul.Messagebox.show("Hello Worlddd");
+            ]]>
+        </attribute>
+    </button>
+</window>
+ -->
+
+
+
+<!-- <window title="Hello in Ajax Way" border="normal">
+    <button label="Say Hello" onClick='Clients.evalJavaScript("alert(\"Hello Worlddd\")")'/>
+</window> -->
+
+
+
+<!-- <window title="Hello in Ajax Way" border="normal">
+    <zscript>
+        import org.zkoss.zul.Messagebox;
+    </zscript>
+    <button label="Say Hello" onClick='Messagebox.show("Hello Worlddd")'/>
+</window>
+ -->
+
+
+<!-- <window title="Hello in Ajax Way" border="normal">
+    <button label="Say Hello" onClick='org.zkoss.zul.Messagebox.show("Hello Worlddd")'/>
+</window> -->
+
+
+
+
+<!-- <window title="Hello in Ajax Way" border="normal">
+<button label="Say Hello" onClick='Messagebox.show("Hello Worlddd")'></button>
+</window>
+ -->
+
+
+
+<!-- 
+<window title="My First Hello World" border="normal">
+<label value="Hello World !!!"></label>
+
+</window>
+ -->
+
+
+<!-- 
+ 
+  <zk xmlns="http://www.zkoss.org/2005/zul">
+    <window title="ZK Test" border="normal" width="300px">
+        <label value="Hello ZK 8!" />
+    </window>
+</zk>  -->
